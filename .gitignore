@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Environments and local machines
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Model checkpoints and heavyweight artifacts
+models/
+checkpoints/
+runs/
+outputs/
+eval_outputs/
+eval_results/
+prune_eval_outputs/
+onnx_eval_outputs/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.engine
+*.plan
+*.npy
+*.npz
+
+# Hugging Face, cache, and generated scratch areas
+.cache/
+hf_cache/
+data/raw/
+data/processed/
+generated/
+logs/
+wandb/
+tensorboard/
+
+# Keep curated examples tracked.
+!examples/data/*.json

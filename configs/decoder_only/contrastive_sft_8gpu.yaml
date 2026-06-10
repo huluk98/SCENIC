@@ -1,0 +1,50 @@
+run:
+  seed: 42
+  output_dir: runs/contrastive-sft-0p2b-8gpu
+
+model:
+  block_size: 2048
+  gradient_checkpointing: false
+
+sft:
+  mode: contrastive
+  base_model: /path/to/sft-or-pretrained-checkpoint
+  data_path: examples/data/SCENIC_full_anchor_positive_negative.json
+  eval_path: examples/data/SCENIC_full_training_dataset.json
+  anchor_eval_path: examples/data/SCENIC_full_training_dataset.json
+  benchmark_path: examples/data/iot_instruction_benchmark_200.json
+  max_length: 128
+  alignment_weight: 0.1
+  margin: 0.5
+  max_samples: null
+  benchmark_runs: 5
+  top_k_exact_match: 5
+
+generation:
+  max_new_tokens: 64
+  do_sample: false
+  num_beams: 1
+
+train:
+  batch_size: 8
+  grad_accum_steps: 2
+  max_steps: 1000
+  learning_rate: 0.00001
+  min_learning_rate: 0.000001
+  warmup_steps: 50
+  weight_decay: 0.0
+  beta1: 0.9
+  beta2: 0.95
+  max_grad_norm: 1.0
+  precision: fp16
+  load_in_training_dtype: false
+  tf32: true
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+  log_every: 10
+  save_every: 250
+  save_total_limit: 1
+  save_strategy: final
+  save_final_only: true
+  eval_strategy: none

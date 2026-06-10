@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scenic"
+version = "0.1.0"
+description = "Consolidated SCENIC code for compact Chinese smart-home command generation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate>=1.0",
+  "datasets>=2.19",
+  "huggingface_hub>=0.24",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "safetensors>=0.4.5",
+  "sentencepiece>=0.2",
+  "tokenizers>=0.19",
+  "torch>=2.2",
+  "tqdm>=4.66",
+  "transformers>=4.48",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+onnx = [
+  "onnx>=1.16",
+  "onnxconverter-common>=1.14",
+  "onnxruntime>=1.18",
+  "onnxscript>=0.3",
+  "optimum>=1.23",
+]
+h20 = [
+  "deepspeed>=0.14.5; platform_system == 'Linux'",
+  "onnxruntime-gpu>=1.18; platform_system == 'Linux'",
+]
+trt = [
+  "cuda-python>=12.2; platform_system == 'Linux'",
+  "tensorrt>=10.0; platform_system == 'Linux'",
+]
+
+[tool.setuptools.packages.find]
+include = ["scenic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+model: runs/encoder-decoder-contrastive-sft
+method: magnitude
+sparsity: 0.50
+train_json: examples/data/SCENIC_full_training_dataset.json
+benchmark_json: examples/data/iot_instruction_benchmark_200.json
+max_input_len: 64
+max_new_tokens: 32
+num_beams: 5
+num_return_sequences: 5

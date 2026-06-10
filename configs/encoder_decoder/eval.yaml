@@ -1,0 +1,9 @@
+model_path: runs/encoder-decoder-contrastive-sft
+dataset: benchmark
+data_path: examples/data/iot_instruction_benchmark_200.json
+output_dir: outputs/evaluation/encoder_decoder
+max_input_length: 64
+max_new_tokens: 32
+num_beams: 5
+num_return_sequences: 5
+normalization: command

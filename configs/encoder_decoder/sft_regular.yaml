@@ -1,0 +1,9 @@
+mode: regular
+model: charent/ChatLM-mini-Chinese
+train_json: examples/data/SCENIC_full_training_dataset.json
+output_dir: runs/encoder-decoder-regular-sft
+epochs: 5
+batch_size: 8
+max_source_length: 64
+max_target_length: 32
+fp16: true

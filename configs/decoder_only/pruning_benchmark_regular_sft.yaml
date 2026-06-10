@@ -1,0 +1,50 @@
+benchmark:
+  output_dir: runs/pruning-benchmark-regular-sft-0p2b
+  base_checkpoint: outputs/sft_0p2b_8gpu/final
+  prune_config: configs/decoder_only/prune_50.yaml
+  methods: [magnitude, 2of4, wanda, taylor]
+  eval_files:
+    training_dataset: examples/data/SCENIC_full_training_dataset.json
+    benchmark: examples/data/iot_instruction_benchmark_200.json
+  run_dense_baseline: true
+  min_dense_exact_match_accuracy: null
+  benchmark_runs: 1
+  top_k_exact_match: 5
+  comparison_mode: whitespace
+  max_new_tokens: 64
+  max_new_token_hit_rate_threshold: 1.01
+  max_length: 128
+  eval_batch_size: 16
+  dtype: bf16
+  nproc_per_node: 8
+  expected_gpu_count: 8
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  sparsity_tolerance: 0.001
+  continue_on_error: true
+
+prune:
+  sparsity: 0.5
+  scope: transformer_linears
+  sparsity_denominator: prunable
+  granularity: global
+  include_lm_head: false
+  calibration_data_path: examples/data/SCENIC_full_training_dataset.json
+  calibration_batches: 128
+  max_length: 128
+  batch_size: 2
+  num_workers: 0
+
+one_shot:
+  enabled: true
+
+retune:
+  enabled: true
+  config: configs/sft_0p2b_8gpu.yaml
+  mode: sft
+  data_path: examples/data/SCENIC_full_training_dataset.json
+  max_steps: null
+  epochs: 3
+  per_device_train_batch_size: null
+  gradient_accumulation_steps: null
+  max_seq_length: 128
+  keep_pruning_masks: true

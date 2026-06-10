@@ -1,0 +1,11 @@
+mode: contrastive
+model: charent/ChatLM-mini-Chinese
+train_json: examples/data/SCENIC_full_anchor_positive_negative.json
+output_dir: runs/encoder-decoder-contrastive-sft
+epochs: 5
+batch_size: 8
+max_source_length: 64
+max_target_length: 32
+alignment_weight: 0.1
+margin: 0.5
+fp16: true

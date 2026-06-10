@@ -1,0 +1,25 @@
+run:
+  seed: 42
+
+model:
+  block_size: 2048
+
+train:
+  batch_size: 1
+
+sft:
+  data_path: examples/data/SCENIC_full_training_dataset.json
+
+prune:
+  base_model: null
+  method: magnitude
+  sparsity: 0.50
+  scope: transformer_linears
+  sparsity_denominator: whole_model
+  output_dir: runs/decoder-only-pruned-50
+  calibration_data_path: examples/data/SCENIC_full_training_dataset.json
+  max_samples: 128
+  calibration_batches: 32
+  batch_size: 1
+  recovery_steps: 0
+  overwrite: false
