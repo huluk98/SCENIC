@@ -23,7 +23,6 @@ MODEL_PATH = "./models/chatlm_scenic_triplet_sft"
 # Examples:
 # MODEL_PATH = "./sft"
 # MODEL_PATH = "./models/chatlm_scenic_triplet_sft"
-# MODEL_PATH = "/nvme1/home/luke/Encoder-Chinese-SLM/sft_contrastive"
 
 JSON1_PATH = "examples/data/SCENIC_full_training_dataset.json"
 JSON2_PATH = None

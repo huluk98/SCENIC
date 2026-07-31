@@ -38,6 +38,7 @@ data/raw/
 data/processed/
 generated/
 logs/
+reports/
 wandb/
 tensorboard/
 

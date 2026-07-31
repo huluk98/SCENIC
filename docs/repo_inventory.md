@@ -1,6 +1,6 @@
 # Repository Inventory
 
-Source checkouts were cloned into `/private/tmp/scenic-consolidation-sources` and inspected before consolidation.
+Source checkouts were cloned locally and inspected before consolidation.
 
 ## Source Commits
 
